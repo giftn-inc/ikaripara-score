@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>怒りポイント｜ニュー怒りパラダイス</title>
+  <meta name="description" content="としおとたけしが発表する怒りポイント。各回の点数と累計の推移をグラフで追って、採点の瞬間を聴いてみよう。">
+  <link rel="icon" href="assets/anger.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="episodes.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="assets/anger.png" alt="">ニュー怒りパラダイス</a>
+    <nav aria-label="メインメニュー">
+      <a href="#trend">ポイント推移</a>
+      <a href="#episodes">エピソード</a>
+    </nav>
+    <a class="spotify" href="https://open.spotify.com/show/0SpLoeRVOmwVruUYfpObbQ" target="_blank" rel="noopener"><img src="assets/spotify.svg" alt="">Spotifyで聴く</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="stage">
+      <img class="person left" src="assets/glasses.svg" alt="">
+      <div class="headline">
+        <div class="kicker" lang="en">IKARI POINT TRACKER</div>
+        <h1><span>怒り</span>ポイント</h1>
+        <p>としおとたけし、今日の怒りは何点だ？</p>
+      </div>
+      <img class="person right" src="assets/quiff.svg" alt="">
+    </div>
+  </div>
+  <div class="wrap">
+    <section id="trend" class="panel">
+      <div class="section-head">
+        <h2><svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 26 14 14l7 6L33 5M22 5h11v11"/></svg>ポイント推移</h2>
+        <div class="switch" role="group" aria-label="グラフの種類">
+          <button aria-pressed="true" data-mode="episode">各回</button>
+          <button aria-pressed="false" data-mode="total">累計</button>
+        </div>
+      </div>
+      <div class="chart-box"><div id="plot" role="group" aria-label="各回の怒りポイント"></div></div>
+    </section>
+    <section id="episodes">
+      <div class="section-head">
+        <h2><svg viewBox="0 0 36 36" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><path d="M3 16v5M10 9v18M17.5 3v30M25 11v14M32 15v6"/></svg>エピソード<span id="count"></span></h2>
+        <div class="sort"><select id="order" aria-label="エピソードの並び順"><option value="desc">新しい順</option><option value="asc">古い順</option><option value="score">点数の高い順</option></select></div>
+      </div>
+      <div id="list"></div>
+      <aside>
+        <h3>怒りポイントとは？</h3>
+        <p>としおとたけしのどちらかが怒りを持ち寄り、もうひとりが番組の最後に独断と偏見で採点。第3回でふたりが決めたとおり、グラフには最初に発表した点数を記録しています。</p>
+        <a href="https://podcast.giftn.co.jp/ikaripara/feed.xml" target="_blank" rel="noopener">番組の公式RSS ↗</a>
+      </aside>
+    </section>
+  </div>
+</main>
+<footer><a href="#top">ニュー怒りパラダイス</a></footer>
+<dialog aria-labelledby="detail-title">
+  <div class="sheet">
+    <button id="close" aria-label="閉じる">×</button>
+    <div id="detail"></div>
+    <div class="paging"><button id="prev">← 前の回</button><button id="next">次の回 →</button></div>
+  </div>
+</dialog>
+<noscript>点数のグラフを見るにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>
